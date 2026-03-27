@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank App - Income & Expense Tracker</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .balance-box {
+            background: #222;
+            color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .balance-box h3 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .balance-box .amount {
+            font-size: 32px;
+            margin-top: 10px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background: #007bff;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056c7;
+        }
+
+        .list {
+            margin-top: 25px;
+        }
+
+        .item {
+            background: #f1f1f1;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .income { color: green; }
+        .expense { color: red; }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Bank App</h2>
+
+        <div class="balance-box">
+            <h3>Current Balance</h3>
+            <div class="amount" id="balance">$0</div>
+        </div>
+
+        <label>Description</label>
+        <input type="text" id="desc" placeholder="e.g. Salary, Groceries">
+
+        <label>Amount</label>
+        <input type="number" id="amount" placeholder="Enter amount">
+
+        <label>Type</label>
+        <select id="type">
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+        </select>
+
+        <button onclick="addTransaction()">Add Transaction</button>
+
+        <div class="list" id="list"></div>
+    </div>
+
+    <script>
+        let balance = 0;
+
+        function addTransaction() {
+            const desc = document.getElementById("desc").value;
+            const amount = Number(document.getElementById("amount").value);
+            const type = document.getElementById("type").value;
+
+            if (!desc || !amount) {
+                alert("Please enter description and amount");
+                return;
+            }
+
+            const list = document.getElementById("list");
+
+            const item = document.createElement("div");
+            item.className = "item";
+
+            item.innerHTML = `
+                <span>${desc}</span>
+                <span class="${type}">${type === "income" ? "+" : "-"}$${amount}</span>
+            `;
+
+            list.prepend(item);
+
+            if (type === "income") {
+                balance += amount;
+            } else {
+                balance -= amount;
+            }
+
+            document.getElementById("balance").innerText = "$" + balance;
+
+            document.getElementById("desc").value = "";
+            document.getElementById("amount").value = "";
+        }
+    </script>
+
+</body>
+</html>
